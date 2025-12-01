@@ -1,0 +1,164 @@
+﻿<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #0b132b, #1c2541, #3a506b);
+      background-size: 300% 300%;
+      animation: bgMove 15s ease infinite;
+      color: #eee;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      direction: rtl;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding: 35px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .lock-icon {
+      font-size: 60px;
+      margin-bottom: 15px;
+      transition: 0.4s;
+    }
+
+    input {
+      padding: 12px;
+      margin-top: 15px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      text-align: center;
+      outline: none;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      width: 100%;
+      background: #ff4f6d;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(255,79,109,0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255,79,109,0.6);
+    }
+
+    #secretContent {
+      display: none;
+      margin-top: 20px;
+      animation: unlockAnim 1s ease forwards;
+    }
+
+    @keyframes unlockAnim {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    img {
+      width: 100%;
+      max-width: 330px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+    }
+
+    .open {
+      color: #69ff9c !important;
+      text-shadow: 0 0 15px #69ff9c;
+      transform: rotateY(360deg);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="lockCard">
+    <div id="lockIcon" class="lock-icon">🔒</div>
+    <h2>Secret Santa</h2>
+    <p>ادخلي كلمة السر لفتح المفاجأة ❤️</p>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="checkPass()">فتح الهدية</button>
+    <p id="error" style="color:#ff6d6d;display:none;margin-top:8px;">❌ كلمة السر غلط</p>
+  </div>
+
+  <div class="card" id="secretContent">
+    
+    <img src="maryouma.jpg" alt="Maryouma">
+
+    <h2 style="color:#ff4f6d">✨ اغلى مريومه في الدنيا✨</h2>
+
+    <p style="font-size:18px;line-height:1.6;">
+      يارب نفضل مع بعض طول العمر  
+      <br>وعمرنا ما نتفرق أبداً حتى لو حصل ما بينا أيه  
+      <br><strong>ويتحقق الحلم اللي نفسي فيه ❤️</strong>
+    </p>
+
+    <div style="font-size:24px;margin-top:10px;">
+      ♥️♥️♥️♥️♥️♥️♥️ 🥰🥰🥰🥰🥰🥰🥰
+    </div>
+  </div>
+
+<script>
+  function checkPass() {
+    const pass = document.getElementById('password').value;
+    const error = document.getElementById('error');
+    const lockIcon = document.getElementById('lockIcon');
+
+    if (pass === "marioma") {
+
+      lockIcon.classList.add("open");
+      lockIcon.textContent = "🔓";
+
+      setTimeout(() => {
+        document.getElementById('lockCard').style.display = "none";
+        document.getElementById('secretContent').style.display = "block";
+      }, 600);
+
+    } else {
+      error.style.display = "block";
+      setTimeout(() => error.style.display = "none", 2000);
+    }
+  }
+</script>
+
+</body>
+</html>
